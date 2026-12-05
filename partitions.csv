@@ -1,0 +1,25 @@
+# MiniOS-S3 - 16 MB flash (0x1000000) layout, ESP32-S3-WROOM-1-N16R8
+#
+# 0x000000-0x008000  second-stage bootloader (written by idf.py, not listed here)
+# 0x008000-0x009000  this partition table
+# App partitions MUST start on 64 KB boundaries; data partitions on 4 KB boundaries.
+#
+# nvs       64 KB    settings (and later Wi-Fi credentials)
+# otadata    8 KB    OTA slot selection + rollback state
+# phy_init   4 KB    RF calibration data
+# coredump 256 KB    crash dumps (ELF format)
+# factory  2.5 MB    recovery / first-flash image (idf.py flash writes here)
+# ota_0    2.5 MB    update slot A
+# ota_1    2.5 MB    update slot B
+# storage 8.125 MB   persistent FAT file system mounted at /flash (wear levelled)
+# End of last partition: 0x7E0000 + 0x820000 = 0x1000000 = exactly 16 MB.
+#
+# Name,     Type, SubType,  Offset,    Size
+nvs,        data, nvs,      0x009000,  0x010000
+otadata,    data, ota,      0x019000,  0x002000
+phy_init,   data, phy,      0x01B000,  0x001000
+coredump,   data, coredump, 0x020000,  0x040000
+factory,    app,  factory,  0x060000,  0x280000
+ota_0,      app,  ota_0,    0x2E0000,  0x280000
+ota_1,      app,  ota_1,    0x560000,  0x280000
+storage,    data, fat,      0x7E0000,  0x820000

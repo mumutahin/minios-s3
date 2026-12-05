@@ -1,0 +1,9 @@
+build/
+build-*/
+sdkconfig
+sdkconfig.old
+sdkconfig.qemu_gen*
+managed_components/
+dependencies.lock
+*.pyc
+evidence/

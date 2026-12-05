@@ -1,0 +1,55 @@
+# ---------------------------------------------------------------------------
+# MiniOS-S3 - default configuration for ESP32-S3-WROOM-1-N16R8
+#   16 MB QUAD (QIO) flash  +  8 MB OCTAL (OPI) PSRAM
+# If your module is ESP32-S3-WROOM-2-N16R8V (octal flash) these two lines are WRONG:
+# see docs/01_SETUP_GUIDE.md (troubleshooting) and docs/archive/v0.1_research_audit.md.
+# ---------------------------------------------------------------------------
+CONFIG_IDF_TARGET="esp32s3"
+
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_USE_MALLOC=y
+# Allocations smaller than this stay in fast internal RAM even when malloc() is used.
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=4096
+
+# Partition table + OTA rollback support in the bootloader.
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_PARTITION_TABLE_FILENAME="partitions.csv"
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+
+# Hardware watchdog (TWDT): the three KERNEL daemons (events, supervisor, liveness monitor) subscribe and
+# must feed it every loop; if one hangs the chip panics and reboots. The idle-task check is OFF on purpose:
+# our teaching labs run deliberately CPU-bound workloads and those must never look like a crash.
+CONFIG_ESP_TASK_WDT_INIT=y
+CONFIG_ESP_TASK_WDT_PANIC=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=5
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU0=n
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU1=n
+
+# Scheduler tick: 100 Hz = one tick every 10 ms (the ESP-IDF default, stated explicitly because the labs
+# and the documentation talk about it).
+CONFIG_FREERTOS_HZ=100
+
+# FAT file system on /flash: allow long file names (stored on the heap).
+CONFIG_FATFS_LFN_HEAP=y
+
+# Crash pipeline: ELF core dump to the `coredump` partition (decode with `idf.py coredump-info`).
+CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH=y
+CONFIG_ESP_COREDUMP_DATA_FORMAT_ELF=y
+
+# Needed for the `tasks` and `top` commands (per-task state, stack high-water mark, CPU %).
+CONFIG_FREERTOS_USE_TRACE_FACILITY=y
+CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS=y
+CONFIG_FREERTOS_VTASKLIST_INCLUDE_COREID=y
+
+# Console on UART0 (the "COM"/bridge USB port of a DevKitC-1 style board).
+# Log output is ALSO mirrored to the native USB port; input works only on the primary console.
+# For input over the native USB port instead, build with sdkconfig.usbconsole (see README).
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG=y

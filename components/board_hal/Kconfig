@@ -1,0 +1,18 @@
+menu "MiniOS-S3 - board"
+
+    config BOARD_EXPECT_FLASH_MB
+        int "Flash size you paid for (MB)"
+        default 16
+        range 1 64
+        help
+            The boot probe compares this with the flash size the chip actually reports.
+            A mismatch is reported loudly (counterfeit / mislabelled modules exist).
+
+    config BOARD_EXPECT_PSRAM_MB
+        int "PSRAM size you paid for (MB)"
+        default 8
+        range 0 32
+        help
+            The boot probe compares this with the PSRAM the heap actually sees.
+
+endmenu

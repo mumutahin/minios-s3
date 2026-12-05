@@ -1,0 +1,17 @@
+menu "MiniOS-S3 - file system"
+
+    config MINIOS_RAMFS_MAX_KB
+        int "RAM file system capacity (KB) when PSRAM is present"
+        default 1024
+        range 16 4096
+        help
+            Files in "/" (home, tmp, etc) live in RAM and disappear on reboot, like /tmp on
+            Linux. They are stored in PSRAM when available. Without PSRAM a small limit is used.
+
+    config MINIOS_FLASHFS
+        bool "Mount a persistent FAT file system on the 'storage' partition at /flash"
+        default y
+        help
+            Files under /flash survive reboots (stored in flash with wear levelling).
+
+endmenu

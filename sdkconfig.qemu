@@ -1,0 +1,5 @@
+# Overlay used ONLY for running the firmware in the QEMU emulator (idf.py qemu).
+# QEMU emulates a 32 MB PSRAM chip, which does not leave enough address space for the flash mapping the
+# way the real 8 MB module does, so PSRAM is switched off here. Everything else is identical.
+CONFIG_SPIRAM=n
+CONFIG_BOARD_EXPECT_PSRAM_MB=0
