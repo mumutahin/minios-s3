@@ -28,7 +28,7 @@ void app_main(void)
     board_probe(&bp);
     if (bp.verdict == BOARD_VERDICT_MISMATCH) {
         ESP_LOGE(TAG, "HARDWARE MISMATCH: %s", bp.summary);
-        ESP_LOGE(TAG, "Check docs/01_SETUP_GUIDE.md, Part 11 (flash/PSRAM mode trap) and run: memtest psram");
+        ESP_LOGE(TAG, "Check the README troubleshooting table (flash/PSRAM mode) and run: memtest psram");
     }
     if (os_safemode_active()) {
         ESP_LOGW(TAG, "entering SAFE MODE after %u unproven boots (last reset: %s)",

@@ -242,7 +242,7 @@ static int cmd_memtest(int argc, char **argv)
         }
     }
     if (psram && heap_caps_get_total_size(MALLOC_CAP_SPIRAM) == 0) {
-        printf("no PSRAM detected - check `info` and docs/01_SETUP_GUIDE.md, Part 11 (flash/PSRAM mode trap)\n");
+        printf("no PSRAM detected - check `info` and the README troubleshooting table (flash/PSRAM mode)\n");
         return 1;
     }
     if (!psram && kb == 0) {

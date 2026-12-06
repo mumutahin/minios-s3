@@ -901,7 +901,7 @@ esp_err_t fs_init(void)
     ram_mkdir("/etc");
     const char *host = "minios\n";
     ram_write("/etc/hostname", host, strlen(host), false);
-    const char *osr = "NAME=\"MiniOS-S3\"\nVERSION=\"1.0\"\nKERNEL=\"FreeRTOS (ESP-IDF)\"\nHOME_URL=\"IIUC Operating Systems Lab\"\n";
+    const char *osr = "NAME=\"MiniOS-S3\"\nVERSION=\"1.0\"\nKERNEL=\"FreeRTOS (ESP-IDF)\"\n";
     ram_write("/etc/os-release", osr, strlen(osr), false);
     const char *motd = "Welcome to MiniOS-S3, a Linux-style teaching OS on the ESP32-S3.\n"
                        "Try:  help | man | status | ps | ls /proc | cat /proc/meminfo | lab all\n";

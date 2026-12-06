@@ -1,7 +1,7 @@
 /*
  * os_wdt - thin helpers around the ESP-IDF task watchdog (TWDT).
  *
- * Policy (see docs/ARCHITECTURE.md):
+ * Policy:
  *  - Every long-running OS task that loops with a bounded wait subscribes and feeds.
  *  - The console REPL task does NOT subscribe: it legitimately blocks forever on input.
  *  - CONFIG_ESP_TASK_WDT_PANIC=y, so a stuck subscribed task => panic => core dump => reboot

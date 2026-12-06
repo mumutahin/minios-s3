@@ -2,7 +2,7 @@
 # MiniOS-S3 - default configuration for ESP32-S3-WROOM-1-N16R8
 #   16 MB QUAD (QIO) flash  +  8 MB OCTAL (OPI) PSRAM
 # If your module is ESP32-S3-WROOM-2-N16R8V (octal flash) these two lines are WRONG:
-# see docs/01_SETUP_GUIDE.md (troubleshooting) and docs/archive/v0.1_research_audit.md.
+# see the troubleshooting table in README.md.
 # ---------------------------------------------------------------------------
 CONFIG_IDF_TARGET="esp32s3"
 

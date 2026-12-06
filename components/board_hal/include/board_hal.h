@@ -3,7 +3,7 @@
  * Rule for the rest of the OS: never use a raw GPIO number; ask this layer.
  *
  * v0.1 deliberately contains NO display/touch/sensor pins: those are board-specific
- * and must come from your schematic (see docs/NEXT_MILESTONES_PROMPT.md).
+ * and must come from your schematic.
  */
 #pragma once
 #include <stdint.h>
